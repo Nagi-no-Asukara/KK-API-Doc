@@ -1,0 +1,35 @@
+<Project>
+    <PropertyGroup>
+        <PluginDistPath>K:\C#Project\BepInEx\KKS</PluginDistPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="KK_Plugins.MaterialEditor">
+            <HintPath>$(PluginDistPath)\KK_Plugins\KKS_MaterialEditor.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="KKS_DynamicBoneEditor">
+            <HintPath>$(PluginDistPath)\KKS_DynamicBoneEditor.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="KKS_JetPack">
+            <HintPath>$(PluginDistPath)\KKS_JetPack.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+    </ItemGroup>
+    
+    
+
+    <ItemGroup>
+        <Reference Include="Assembly-CSharp">
+            <HintPath>$(PluginDistPath)\Assembly-CSharp.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+    </ItemGroup>
+</Project>
