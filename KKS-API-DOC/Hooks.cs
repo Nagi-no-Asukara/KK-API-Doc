@@ -71,7 +71,7 @@ namespace KKS_API_DOC
                         ?.tglChaLoadCoorde.isOn == false) return;
             }
 
-            KKAPITest.Logger.LogWarning("MaterialEditor OnReload");
+            MiunaKKAPI.Logger.LogWarning("MaterialEditor OnReload");
         }
 
         //会调用两次 原因未知
@@ -79,9 +79,9 @@ namespace KKS_API_DOC
         {
             if (accessories) // do not reload accessories if they won't be updated by ME
             {
-                KKAPITest.Logger.LogWarning("MaterialEditor MaterialEditorLoadDataTranspilerContinuer");
-                KKAPITest.AccessoryTest.GetCurrentSlotNum();
-                KKAPITest.AccessoryTest.ScanAccessories();
+                MiunaKKAPI.Logger.LogWarning("MaterialEditor MaterialEditorLoadDataTranspilerContinuer");
+                MiunaKKAPI.AccessoryTest.GetCurrentSlotNum();
+                MiunaKKAPI.AccessoryTest.ScanAccessories();
             }
         }
 
@@ -105,7 +105,7 @@ namespace KKS_API_DOC
         // [HarmonyPrefix, HarmonyPatch(typeof(MaterialEditorCharaController), "RefreshBodyEdits")]
         // public static void HookRefresh(MaterialEditorCharaController __instance)
         // {
-        //     KKAPITest.Logger.LogWarning("MaterialEditor Prefix Refresh");
+        //     MiunaKKAPI.Logger.LogWarning("MaterialEditor Prefix Refresh");
         // }
     }
 }

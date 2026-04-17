@@ -1,4 +1,5 @@
-﻿using Illusion.Extensions;
+﻿using System.Collections.Generic;
+using Illusion.Extensions;
 using JetPack;
 using KKS_API_DOC;
 using KKS_API_DOC.Extension;
@@ -73,7 +74,7 @@ public static class StudioTools
         string textName = node.textName?? "No Name";
     
         // 打印当前节点名称
-        KKAPITest.Logger.LogWarning($"{indent}{textName}");
+        MiunaKKAPI.Logger.LogWarning($"{indent}{textName}");
 
         // 递归处理子节点 (m_child 包含了 组:首, 部位:首 等所有子项)
         if (node.child != null && node.child.Count > 0)
@@ -87,37 +88,51 @@ public static class StudioTools
     
     public static void ScanStudioObj()
     {
+        Dictionary<int,ObjectCtrlInfo> objectCtrlInfos = new();
+        bool repeated = false;
         var studioInstance = Studio.Studio.Instance;
         if (studioInstance == null) return;
 
         var sceneInfo = studioInstance.sceneInfo;
 
-        // 1. 打印 dicObject (最全的数据字典)
-        KKAPITest.Logger.LogWarning($"--- [Data] sceneInfo.dicObject (Count: {sceneInfo.dicObject.Count}) ---");
+        // 1. 打印 dicObject 存的是场景所有的根go
+        MiunaKKAPI.Logger.LogWarning($"--- [Data] sceneInfo.dicObject (Count: {sceneInfo.dicObject.Count}) ---");
         foreach (var kvp in sceneInfo.dicObject)
         {
             // 这里的 Value 是 ObjectInfo，不是 ObjectCtrlInfo
             var info = kvp.Value;
-            KKAPITest.Logger.LogInfo($"[DataKey: {kvp.Key}] Kind: {info.kind} | Visible: {info.visible}");
+            MiunaKKAPI.Logger.LogInfo($"[DataKey: {kvp.Key}] Kind: {info.kind} | Visible: {info.visible}");
         }
 
-        // 2. 打印 dicObjectCtrl (当前的实例控制器)
-        KKAPITest.Logger.LogWarning($"--- [Ctrl] studio.dicObjectCtrl (Count: {studioInstance.dicObjectCtrl.Count}) ---");
+        // 2. 打印 dicObjectCtrl (当前的所有dicObjectCtrl)
+        MiunaKKAPI.Logger.LogWarning($"--- [Ctrl] studio.dicObjectCtrl (Count: {studioInstance.dicObjectCtrl.Count}) ---");
         foreach (var kvp in studioInstance.dicObjectCtrl)
         {
             var ctrl = kvp.Value;
             string nodeName = ctrl.treeNodeObject?.textName ?? "Unknown";
-            KKAPITest.Logger.LogInfo($"[CtrlKey: {kvp.Key}] Name: {nodeName} | Kind: {ctrl.objectInfo.kind}");
-        }
-
-        // 3. 打印 dicImport
-        if (sceneInfo.dicImport != null)
-        {
-            KKAPITest.Logger.LogWarning($"--- [Import] sceneInfo.dicImport (Count: {sceneInfo.dicImport.Count}) ---");
-            foreach (var kvp in sceneInfo.dicImport)
+            MiunaKKAPI.Logger.LogInfo($"[CtrlKey: {kvp.Key}] Name: {nodeName} | Kind: {ctrl.objectInfo.kind}");
+            if (objectCtrlInfos.ContainsKey(kvp.Key))
             {
-                KKAPITest.Logger.LogInfo($"[ImportKey: {kvp.Key}] ObjectInfoKind: {kvp.Value?.kind}");
+                repeated = true;
+                MiunaKKAPI.Logger.LogError($"存在重复key : {objectCtrlInfos[kvp.Key].treeNodeObject?.textName} 和 {nodeName}");
+            }
+            else
+            {
+                objectCtrlInfos.Add(kvp.Key, ctrl);
             }
         }
+
+        //Singleton<Studio.Studio>.Instance.sceneInfo.GetNewIndex()
+        // 3. 打印 dicImport 好像都是空的
+        if (sceneInfo.dicImport != null)
+        {
+            MiunaKKAPI.Logger.LogWarning($"--- [Import] sceneInfo.dicImport (Count: {sceneInfo.dicImport.Count}) ---");
+            foreach (var kvp in sceneInfo.dicImport)
+            {
+                MiunaKKAPI.Logger.LogInfo($"[ImportKey: {kvp.Key}] ObjectInfoKind: {kvp.Value?.kind}");
+            }
+        }
+        if (!repeated)
+            MiunaKKAPI.Logger.LogInfo($"当前场景未发现重复key");
     }
 }

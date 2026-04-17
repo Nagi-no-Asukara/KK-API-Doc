@@ -2,7 +2,7 @@
 
 public static class LogExtensions
 {
-    public static void LogInfo(this object obj, object data) => KKAPITest.Logger.LogInfo(data);
-    public static void LogWarn(this object obj, object data) => KKAPITest.Logger.LogWarning(data);
-    public static void LogErr(this object obj, object data) => KKAPITest.Logger.LogError(data);
+    public static void LogInfo(this object obj, object data) => MiunaKKAPI.Logger.LogInfo(data);
+    public static void LogWarn(this object obj, object data) => MiunaKKAPI.Logger.LogWarning(data);
+    public static void LogErr(this object obj, object data) => MiunaKKAPI.Logger.LogError(data);
 }

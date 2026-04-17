@@ -18,18 +18,17 @@ namespace KKS_API_DOC
     
     [BepInPlugin(GUID, PluginName, Version)]
     [BepInDependency(KoikatuAPI.GUID, KoikatuAPI.VersionConst)]
-    public class KKAPITest: BaseUnityPlugin
+    public class MiunaKKAPI: BaseUnityPlugin
     {
-        public const string PluginName = "KKS_TESTDemo";
-        public const string GUID = "org.njaecha.plugins.testDemo";
-        public const string materialEditorPluginGUID = "com.deathweasel.bepinex.materialeditor";
+        public const string PluginName = "MiunaKKHelper";
+        public const string GUID = "org.miuna.plugins.KKHelper";
         public const string Version = "1.0.0";
 
         internal new static ManualLogSource Logger;
         
         public static ConfigEntry<KeyboardShortcut> hotkey;
 
-        public static KKAPIUI UI;
+        public static MiunaKKAPIUI UI;
         public static AccessoryTest AccessoryTest;
         private void LogIfEnabled(LogLevel level, object data)
         {
@@ -40,11 +39,11 @@ namespace KKS_API_DOC
         {
             Logger = base.Logger;
             KeyboardShortcut defaultShortcut = new KeyboardShortcut(KeyCode.M, KeyCode.LeftAlt);
-            hotkey = Config.Bind("_Miuna_Test", "Hotkey", defaultShortcut, "Press this key to open the UI");
+            hotkey = Config.Bind("Miuna_KKHelper", "Hotkey", defaultShortcut, "Press this key to open the UI");
             //只有注册了才会调用 即addComponent GUID 和 extendData绑定
             //CharacterApi.RegisterExtraBehaviour<MiunaCharaController>(GUID);
             //CharacterApi.RegisterExtraBehaviour<ExtendSaveDemo>(GUID);
-            UI = this.GetOrAddComponent<KKAPIUI>();
+            UI = this.GetOrAddComponent<MiunaKKAPIUI>();
             StudioSaveLoadApi.RegisterExtraBehaviour<MiunaSceneController>(GUID);
             //AccessoryTest = this.GetOrAddComponent<AccessoryTest>();
             //Harmony.CreateAndPatchAll(typeof(Hooks));

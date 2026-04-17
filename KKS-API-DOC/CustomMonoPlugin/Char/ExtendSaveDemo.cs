@@ -16,7 +16,7 @@ public class ExtendSaveDemo : CharaCustomFunctionController
 
     protected override void OnCardBeingSaved(GameMode currentGameMode)
     {
-        KKAPITest.Logger.LogWarning($"OnCardBeingSaved : {currentGameMode}");
+        MiunaKKAPI.Logger.LogWarning($"OnCardBeingSaved : {currentGameMode}");
     }
 
     protected override void OnReload(GameMode currentGameMode)
@@ -26,18 +26,18 @@ public class ExtendSaveDemo : CharaCustomFunctionController
     public void GetExtendData()
     {
         //不一样 但是输出的charFileName是一样的 摸不着头脑
-        KKAPITest.Logger.LogWarning($"LastLoadedChaFile{MakerAPI.LastLoadedChaFile?.charaFileName} : ChaControl : {ChaFileControl.charaFileName}");
+        MiunaKKAPI.Logger.LogWarning($"LastLoadedChaFile{MakerAPI.LastLoadedChaFile?.charaFileName} : ChaControl : {ChaFileControl.charaFileName}");
         var allData = ExtendedSave.GetAllExtendedData(MakerAPI.LastLoadedChaFile ?? ChaFileControl);
         foreach (var kvp in allData)
         {
-            KKAPITest.Logger.LogWarning($"allData : {kvp.Key} : {kvp.Value.data}");
+            MiunaKKAPI.Logger.LogWarning($"allData : {kvp.Key} : {kvp.Value.data}");
         }
         
         //根据register的guid获取data
         //var data = GetExtendedData();
         // foreach (var kvp in data.data)
         // {
-        //     KKAPITest.Logger.LogWarning($"OnReload : data : {kvp}");
+        //     MiunaKKAPI.Logger.LogWarning($"OnReload : data : {kvp}");
         // }
         
         if (allData["com.deathweasel.bepinex.materialeditor"].data.TryGetValue("MaterialShaderList", out var shaderProperties) && shaderProperties != null)
@@ -46,7 +46,7 @@ public class ExtendSaveDemo : CharaCustomFunctionController
             for (var i = 0; i < properties.Count; i++)
             {
                 var loadedProperty = properties[i];
-                KKAPITest.Logger.LogWarning($"objectType : {loadedProperty.ObjectType},slot: {loadedProperty.Slot} " +
+                MiunaKKAPI.Logger.LogWarning($"objectType : {loadedProperty.ObjectType},slot: {loadedProperty.Slot} " +
                                             $"material : {loadedProperty.MaterialName},shader : {loadedProperty.ShaderName}");
                 // int coordinateIndex = loadedProperty.ObjectType == MaterialEditorCharaController.ObjectType.Character ? 0 : loadedProperty.CoordinateIndex;
                 // MaterialShaderList.Add(new MaterialEditorCharaController.MaterialShader(loadedProperty.ObjectType

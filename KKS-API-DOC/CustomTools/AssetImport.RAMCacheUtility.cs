@@ -66,13 +66,13 @@ namespace AssetImport
                 }
                 else if (BlobStorage[kvp.Key].Item1 != fileName)
                 {
-                    KKAPITest.Logger.LogWarning($"A file with the exact content as {fileName} has already been cached under the name {BlobStorage[kvp.Key].Item1}. This will be used instead");
+                    MiunaKKAPI.Logger.LogWarning($"A file with the exact content as {fileName} has already been cached under the name {BlobStorage[kvp.Key].Item1}. This will be used instead");
                 }
                 return kvp.Key;
             }
             else
             {
-                KKAPITest.Logger.LogError($"Failed to cache Asset: File {sourcePath} does not exist!");
+                MiunaKKAPI.Logger.LogError($"Failed to cache Asset: File {sourcePath} does not exist!");
                 return null;
             }
         }
@@ -137,7 +137,7 @@ namespace AssetImport
             }
             else
             {
-                KKAPITest.Logger.LogError($"File with {hash} is not in cache!");
+                MiunaKKAPI.Logger.LogError($"File with {hash} is not in cache!");
                 return null;
             }
         }
@@ -155,7 +155,7 @@ namespace AssetImport
             }
             else
             {
-                KKAPITest.Logger.LogError($"File with {hash} is not in cache!");
+                MiunaKKAPI.Logger.LogError($"File with {hash} is not in cache!");
                 return null;
             }
         }
@@ -173,7 +173,7 @@ namespace AssetImport
             }
             else
             {
-                KKAPITest.Logger.LogError($"File with {hash} is not in cache!");
+                MiunaKKAPI.Logger.LogError($"File with {hash} is not in cache!");
                 return null;
             }
         }
@@ -191,7 +191,7 @@ namespace AssetImport
             }
             else
             {
-                KKAPITest.Logger.LogError($"File with {hash} is not in cache!");
+                MiunaKKAPI.Logger.LogError($"File with {hash} is not in cache!");
                 return null;
             }
         }

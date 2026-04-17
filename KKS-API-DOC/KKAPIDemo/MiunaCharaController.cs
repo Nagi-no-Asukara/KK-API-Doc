@@ -18,12 +18,12 @@ namespace KKS_API_DOC.KKAPIDemo
         
         protected override void OnCardBeingSaved(GameMode currentGameMode)
         {
-            KKAPITest.Logger.LogWarning($"OnCardBeingSaved : {currentGameMode}");
+            MiunaKKAPI.Logger.LogWarning($"OnCardBeingSaved : {currentGameMode}");
         }
 
         protected override void OnCoordinateBeingSaved(ChaFileCoordinate coordinate)
         {
-            KKAPITest.Logger.LogWarning($"OnCoordinateBeingSaved : {coordinate}");
+            MiunaKKAPI.Logger.LogWarning($"OnCoordinateBeingSaved : {coordinate}");
         }
         
         public List<MaterialEditorCharaController.MaterialShader> MaterialShaderList = new ();
@@ -32,14 +32,14 @@ namespace KKS_API_DOC.KKAPIDemo
         protected override void OnReload(GameMode currentGameMode, bool maintainState)
         {
             var charControl = MakerAPI.GetCharacterControl();
-            KKAPITest.Logger.LogWarning($"OnReload : maintainState {maintainState} char : {charControl.chaFile.charaFileName}");
+            MiunaKKAPI.Logger.LogWarning($"OnReload : maintainState {maintainState} char : {charControl.chaFile.charaFileName}");
         }
         
         //第二个参数一直为false 即使是加载同一个cloth
         //加载Cloth触发
         protected override void OnCoordinateBeingLoaded(ChaFileCoordinate coordinate, bool maintainState)
         {
-            KKAPITest.Logger.LogWarning($"OnCoordinateBeingLoaded : maintainState {maintainState}");
+            MiunaKKAPI.Logger.LogWarning($"OnCoordinateBeingLoaded : maintainState {maintainState}");
         }
         
         

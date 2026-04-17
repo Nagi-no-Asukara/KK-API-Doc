@@ -16,7 +16,7 @@ public class ScanTool
         Toggle[] currentToggles = Resources.FindObjectsOfTypeAll<Toggle>();
         int changedCount = 0;
 
-        KKAPITest.Logger.LogWarning($"--- 开始 UI 状态差分扫描 (当前总数: {currentToggles.Length}) ---");
+        MiunaKKAPI.Logger.LogWarning($"--- 开始 UI 状态差分扫描 (当前总数: {currentToggles.Length}) ---");
 
         foreach (var tg in currentToggles)
         {
@@ -33,8 +33,8 @@ public class ScanTool
                     // 尝试多级抓取文本标签，增加识别率
                     string label = GetBestTextLabel(tg);
 
-                    KKAPITest.Logger.LogWarning($"[状态变动] 路径: {uniquePath}");
-                    KKAPITest.Logger.LogWarning($"          标签: {label} | 变化: {lastState} -> {currentState}");
+                    MiunaKKAPI.Logger.LogWarning($"[状态变动] 路径: {uniquePath}");
+                    MiunaKKAPI.Logger.LogWarning($"          标签: {label} | 变化: {lastState} -> {currentState}");
 
                     toggleSnapshot[uniquePath] = currentState;
                     changedCount++;
@@ -49,11 +49,11 @@ public class ScanTool
 
         if (changedCount == 0)
         {
-            KKAPITest.Logger.LogWarning("扫描完成：没有检测到任何状态变化。");
+            MiunaKKAPI.Logger.LogWarning("扫描完成：没有检测到任何状态变化。");
         }
         else
         {
-            KKAPITest.Logger.LogWarning($"扫描完成：检测到 {changedCount} 个组件发生变动。");
+            MiunaKKAPI.Logger.LogWarning($"扫描完成：检测到 {changedCount} 个组件发生变动。");
         }
     }
 
@@ -98,7 +98,7 @@ public class ScanTool
     public static void ClearSnapshot()
     {
         toggleSnapshot.Clear();
-        KKAPITest.Logger.LogInfo("Toggle 快照已清空。");
+        MiunaKKAPI.Logger.LogInfo("Toggle 快照已清空。");
     }
 
 

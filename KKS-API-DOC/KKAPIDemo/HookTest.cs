@@ -11,8 +11,8 @@ namespace KKS_API_DOC.KKAPIDemo
         private static void MaterialEditorCharacterLoadHook(GameMode currentGameMode, bool maintainState
             , MaterialEditorCharaController __instance)//这里必须强制命名为 __instance 否则hook失效
         {
-            KKAPITest.Logger.LogWarning("HarmonyPrefix");
-            KKAPITest.Logger.LogWarning($"Prefix OnReload : instance : {__instance == null}");
+            MiunaKKAPI.Logger.LogWarning("HarmonyPrefix");
+            MiunaKKAPI.Logger.LogWarning($"Prefix OnReload : instance : {__instance == null}");
         }
 
     }

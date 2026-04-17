@@ -122,8 +122,8 @@
         <Compile Include="KKAPIDemo\MakerAPIDemo.cs" />
         <Compile Include="KKAPIDemo\MiunaCharaController.cs" />
         <Compile Include="KKAPIDemo\MakerDemo.cs" />
-        <Compile Include="KKAPITest.cs" />
-        <Compile Include="KKAPIUI.cs" />
+        <Compile Include="MiunaKKAPI.cs" />
+        <Compile Include="MiunaKKAPIUI.cs" />
         <Compile Include="OtherPlugin\CharacterAccessoryDnspy.cs" />
         <Compile Include="OtherPlugin\CharacterAccessory.cs" />
         <Compile Include="Properties\AssemblyInfo.cs"/>

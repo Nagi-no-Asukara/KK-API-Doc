@@ -18,7 +18,7 @@ namespace KKS_API_DOC.KKAPIDemo
                     sum++;
                 }
             }
-            KKAPITest.Logger.LogWarning(sum);
+            MiunaKKAPI.Logger.LogWarning(sum);
         }
 
         public void ScanAccessories()
@@ -28,7 +28,7 @@ namespace KKS_API_DOC.KKAPIDemo
             {
                 if (part.type != 120)
                 {
-                    KKAPITest.Logger.LogWarning($" index : {index} type: {part.type} id : {part.id}");
+                    MiunaKKAPI.Logger.LogWarning($" index : {index} type: {part.type} id : {part.id}");
                 }
                 index++;
             }
@@ -37,28 +37,28 @@ namespace KKS_API_DOC.KKAPIDemo
             //     if (go != null)
             //     {
             //         var part = MakerAPI.GetCharacterControl().nowCoordinate.accessory.parts[index];
-            //         KKAPITest.Logger.LogWarning($" index : {index} type: {part.type} id : {part.id}");
+            //         MiunaKKAPI.Logger.LogWarning($" index : {index} type: {part.type} id : {part.id}");
             //     }
             //     else
             //     {
             //         
-            //         KKAPITest.Logger.LogWarning($" index : {index} go is null !");
+            //         MiunaKKAPI.Logger.LogWarning($" index : {index} go is null !");
             //     }
             //     index++;
             // }
         }
         public void Test()
         {
-            KKAPITest.Logger.LogWarning($"Test : {MakerAPI.GetCharacterControl().nowCoordinate.accessory.parts.Length}");
+            MiunaKKAPI.Logger.LogWarning($"Test : {MakerAPI.GetCharacterControl().nowCoordinate.accessory.parts.Length}");
             foreach (var part in MakerAPI.GetCharacterControl().nowCoordinate.accessory.parts)
             {
-                KKAPITest.Logger.LogWarning($"parent Key : {part.parentKey}"); //transform name 也可以理解为bone node enum 挂载在哪个parent下
+                MiunaKKAPI.Logger.LogWarning($"parent Key : {part.parentKey}"); //transform name 也可以理解为bone node enum 挂载在哪个parent下
                 ForEach2D(part.addMove, (i, j, v) => // move 和 骨骼绑定有关 不细究
                 {
-                    KKAPITest.Logger.LogWarning($"addMove[{i},{j}] : {v}");
+                    MiunaKKAPI.Logger.LogWarning($"addMove[{i},{j}] : {v}");
                 });
-                KKAPITest.Logger.LogWarning($"type {part.type}"); //没找到枚举 120是None 121是下拉框第一种类型 以此类推
-                KKAPITest.Logger.LogWarning($"id {part.id}"); //就是具体的类型id 比如丰川祥子的头发 和type共同组成acc标识符
+                MiunaKKAPI.Logger.LogWarning($"type {part.type}"); //没找到枚举 120是None 121是下拉框第一种类型 以此类推
+                MiunaKKAPI.Logger.LogWarning($"id {part.id}"); //就是具体的类型id 比如丰川祥子的头发 和type共同组成acc标识符
             }
             
         }
@@ -66,10 +66,10 @@ namespace KKS_API_DOC.KKAPIDemo
         public void GetAccessoryInfo(int slot)
         {
             ChaAccessoryComponent accessoryComponent = MakerAPI.GetCharacterControl().GetAccessoryComponent(slot);
-            KKAPITest.Logger.LogWarning($"accessory component : {accessoryComponent.initialize}");
+            MiunaKKAPI.Logger.LogWarning($"accessory component : {accessoryComponent.initialize}");
             var part = MakerAPI.GetCharacterControl().nowCoordinate.accessory.parts[slot];
-            KKAPITest.Logger.LogWarning($"type {part.type}"); //没找到枚举 120是None 121是下拉框第一种类型 以此类推
-            KKAPITest.Logger.LogWarning($"id {part.id}"); //就是具体的类型id 比如丰川祥子的头发 和type共同组成acc标识符
+            MiunaKKAPI.Logger.LogWarning($"type {part.type}"); //没找到枚举 120是None 121是下拉框第一种类型 以此类推
+            MiunaKKAPI.Logger.LogWarning($"id {part.id}"); //就是具体的类型id 比如丰川祥子的头发 和type共同组成acc标识符
         }
         public List<int> GetAvailableSlot()
         {
@@ -79,7 +79,7 @@ namespace KKS_API_DOC.KKAPIDemo
             {
                 if (part.type != 120)
                 {
-                    KKAPITest.Logger.LogWarning($"id {part.id}");
+                    MiunaKKAPI.Logger.LogWarning($"id {part.id}");
                     res.Add(index);
                 }
                 index++;
