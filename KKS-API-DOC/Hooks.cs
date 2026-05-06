@@ -9,14 +9,28 @@ using HarmonyLib;
 using KK_Plugins.MaterialEditor;
 using KKAPI;
 using KKAPI.Maker;
+using KKAPI.Studio.SaveLoad;
 using UnityEngine;
 
 namespace KKS_API_DOC
 {
     public static class Hooks
     {
-
- 
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(Studio.Studio), "GetNewIndex")]
+        public static void GetNewIndex_Postfix(int __result)
+        {
+            // 只在值真的变了的时候更新，方便调试
+            // if (StudioSaveLoadApi.Hooks._newIndex != __result)
+            // {
+            //     StudioSaveLoadApi.Hooks._newIndex = __result;
+            //
+            //     // 只有在真正变化时才打日志，防止刷屏
+            //     var stackTrace = new System.Diagnostics.StackTrace();
+            //     MiunaKKAPI.Logger.LogWarning($"[Index更新] 新索引: {__result} | 来源: {stackTrace.GetFrame(1).GetMethod().Name}");
+            // }
+        }
+        
         //编译时执行 嵌入代码中
         [HarmonyTranspiler]
         [HarmonyPatch(typeof(MaterialEditorCharaController), nameof(MaterialEditorCharaController.LoadData),

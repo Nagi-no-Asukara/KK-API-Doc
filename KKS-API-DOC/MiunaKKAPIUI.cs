@@ -6,7 +6,10 @@ using AssetImport;
 using HarmonyLib;
 using KKAPI;
 using KKAPI.Maker;
+using KKAPI.Studio.SaveLoad;
+using KKS_API_DOC.Hook;
 using KKS_API_DOC.KKAPIDemo;
+using KKS_API_DOC.SideLoader;
 using UnityEngine;
 
 namespace KKS_API_DOC
@@ -14,7 +17,7 @@ namespace KKS_API_DOC
     public class MiunaKKAPIUI : MonoBehaviour
     {
         
-        internal static Rect MainWindowRect = new (500, 40, 240, 400);
+        internal static Rect MainWindowRect = new (500, 40, 240, 530);
         
         public static bool UIActive;
         
@@ -48,115 +51,136 @@ namespace KKS_API_DOC
             }
         }
         
+        private string _nextIndexInput = "0"; // 默认显示 0
+
+        private bool _scanSceneInfo = true;
+        private bool _scanStudioInfo = true;
+        private bool _scanSceneInfoRecur = true;
+        private bool _applyFix = true;
         private void WindowFunction(int windowID)
         {
-          
-            var y = 50;
-            GUI.Label(new Rect(10,y,200,30),"MiunaTest");
-            if (GUI.Button(new Rect(10,y += 20,200,30),"TestAcc"))
+            GUILayout.BeginVertical();
+            GUILayout.Space(10);
+            GUILayout.Label("Miuna-KKSAPI");
+            if (GUILayout.Button("TestAcc"))
             {
                 MiunaKKAPI.Logger.LogWarning("TestAcc");
                 MiunaKKAPI.AccessoryTest.Test();
             }
             
-            y += 25;
-            string buttonText = _selectedIndex == -1 ? "Select a slot..." : _slotOptions[_selectedIndex];
-            if (GUI.Button(new Rect(10, y, 200, 25), buttonText))
-            {
-                // 如果还没有数据，则触发加载
-                LoadSlotOptions();
-                _isDropdownOpen = !_isDropdownOpen;
-            }
+            // string buttonText = _selectedIndex == -1 ? "Select a slot..." : _slotOptions[_selectedIndex];
+            // if (GUILayout.Button(buttonText))
+            // {
+            //     // 如果还没有数据，则触发加载
+            //     LoadSlotOptions();
+            //     _isDropdownOpen = !_isDropdownOpen;
+            // }
+            //
+            // // --- 2. 下拉框展开列表 ---
+            // if (_isDropdownOpen && _slotOptions != null)
+            // {
+            //     float listHeight = Mathf.Min(_slotOptions.Length * 25, 100);
+            //     Rect listRect = new Rect(10, y + 25, 200, listHeight);
+            //
+            //     GUI.Box(listRect, ""); // 背景
+            //     _scrollPos = GUI.BeginScrollView(listRect, _scrollPos, new Rect(0, 0, 180, _slotOptions.Length * 25));
+            //     for (int i = 0; i < _slotOptions.Length; i++)
+            //     {
+            //         if (GUI.Button(new Rect(0, i * 25, 180, 25), _slotOptions[i]))
+            //         {
+            //             _selectedIndex = i;
+            //             _isDropdownOpen = false;
+            //         }
+            //     }
+            //     GUI.EndScrollView();
+            // }
 
-            // --- 2. 下拉框展开列表 ---
-            if (_isDropdownOpen && _slotOptions != null)
-            {
-                float listHeight = Mathf.Min(_slotOptions.Length * 25, 100);
-                Rect listRect = new Rect(10, y + 25, 200, listHeight);
-        
-                GUI.Box(listRect, ""); // 背景
-                _scrollPos = GUI.BeginScrollView(listRect, _scrollPos, new Rect(0, 0, 180, _slotOptions.Length * 25));
-                for (int i = 0; i < _slotOptions.Length; i++)
-                {
-                    if (GUI.Button(new Rect(0, i * 25, 180, 25), _slotOptions[i]))
-                    {
-                        _selectedIndex = i;
-                        _isDropdownOpen = false;
-                    }
-                }
-                GUI.EndScrollView();
-            }
-
-            // --- 3. 动态确定的按钮 ---
-            // 计算位置：如果下拉框开了，按钮往下挪，否则就在下面
-            float buttonY = _isDropdownOpen ? y + 135 : y + 35;
-
-            // 关键：控制按钮是否可用
-            // 如果没有选中任何项 (_selectedIndex == -1)，GUI.enabled 设为 false，按钮会变灰色且不可点击
-            GUI.enabled = (_selectedIndex != -1); 
-    
-            if (GUI.Button(new Rect(10, buttonY, 200, 30), "Apply Option"))
-            {
-                _selectedSlot = _slots[_selectedIndex];
-                MiunaKKAPI.Logger.LogWarning($"Applying: {_selectedSlot}");
-                MiunaKKAPI.AccessoryTest.GetAccessoryInfo(_selectedSlot);
-            }
+            // // --- 3. 动态确定的按钮 ---
+            // // 计算位置：如果下拉框开了，按钮往下挪，否则就在下面
+            // float buttonY = _isDropdownOpen ? y + 135 : y + 35;
+            //
+            // // 关键：控制按钮是否可用
+            // // 如果没有选中任何项 (_selectedIndex == -1)，GUI.enabled 设为 false，按钮会变灰色且不可点击
+            // GUI.enabled = (_selectedIndex != -1); 
+            //
+            // if (GUI.Button(new Rect(10, buttonY, 200, 30), "Apply Option"))
+            // {
+            //     _selectedSlot = _slots[_selectedIndex];
+            //     MiunaKKAPI.Logger.LogWarning($"Applying: {_selectedSlot}");
+            //     MiunaKKAPI.AccessoryTest.GetAccessoryInfo(_selectedSlot);
+            // }
             
             GUI.enabled = true; 
-            // if (GUI.Button(new Rect(10, y + 165, 200, 30), "Scan Toggle"))
-            // {
-            //     ScanTool.ScanAllToggles();
-            // }
-            if (GUI.Button(new Rect(10, y + 165, 200, 30), "Scan Studio Obj"))
+            if (GUILayout.Button("Scan Studio Obj"))
             {
-                StudioTools.ScanStudioObj();
+                //StudioTools.ScanStudioObj();
+                StudioTools.ScanStudioItems();
             }
 
             GUI.enabled = true; 
-            if (GUI.Button(new Rect(10, y + 190, 200, 30), "Clear Log"))
+            if (GUILayout.Button("Clear Log"))
             {
                 ClearConsole();
             }
-            
-            // 记得把 enabled 设回 true，否则窗口里后面的控件（包括 DragWindow）都会失效
             GUI.enabled = true;
 
-            if (GUI.Button(new Rect(10, y + 215, 200, 30), "Test CharAcc"))
+            // if (GUILayout.Button("Test CharAcc",GUILayout.ExpandWidth(true)))
+            // {
+            //
+            //     var targetController = MakerAPI.GetCharacterControl()
+            //         .gameObject.GetComponentInChildren(ForceGetControllerType());
+            //     if (targetController != null)
+            //     {
+            //         object backupEnabled = AccessTools.Field(targetController.GetType(), "FunctionEnable")
+            //             .GetValue(targetController);
+            //         MiunaKKAPI.Logger.LogWarning((bool)backupEnabled);
+            //         object dictObj = AccessTools.Field(targetController.GetType(), "PartsInfo")
+            //             .GetValue(targetController);
+            //         if (dictObj is IDictionary dict)
+            //         {
+            //             // 3. 判断是否有元素
+            //             bool hasElements = dict.Count > 0;
+            //
+            //             if (hasElements)
+            //             {
+            //                 int maxIndex = -1;
+            //                 foreach (DictionaryEntry entry in dict)
+            //                 {
+            //                     int slotIndex = (int)entry.Key;
+            //                     ChaFileAccessory.PartsInfo
+            //                         partsInfo = (ChaFileAccessory.PartsInfo)entry
+            //                             .Value; // 这里的 partsInfo 就是 ChaFileAccessory.PartsInfo 对象
+            //                     MiunaKKAPI.Logger.LogWarning($"正在处理 Slot: {slotIndex} info : {partsInfo.type}");
+            //                     maxIndex = Mathf.Max(maxIndex, slotIndex);
+            //                 }
+            //
+            //                 MiunaKKAPI.Logger.LogWarning($"PartsInfo 字典中有 {dict.Count} 个元素");
+            //             }
+            //         }
+            //     }
+            // }
+            GUI.enabled = true;
+            if (GUILayout.Button("LookForLight"))
             {
-
-                var targetController = MakerAPI.GetCharacterControl()
-                    .gameObject.GetComponentInChildren(ForceGetControllerType());
-                if (targetController != null)
-                {
-                    object backupEnabled = AccessTools.Field(targetController.GetType(), "FunctionEnable")
-                        .GetValue(targetController);
-                    MiunaKKAPI.Logger.LogWarning((bool)backupEnabled);
-                    object dictObj = AccessTools.Field(targetController.GetType(), "PartsInfo")
-                        .GetValue(targetController);
-                    if (dictObj is IDictionary dict)
-                    {
-                        // 3. 判断是否有元素
-                        bool hasElements = dict.Count > 0;
-
-                        if (hasElements)
-                        {
-                            int maxIndex = -1;
-                            foreach (DictionaryEntry entry in dict)
-                            {
-                                int slotIndex = (int)entry.Key;
-                                ChaFileAccessory.PartsInfo
-                                    partsInfo = (ChaFileAccessory.PartsInfo)entry
-                                        .Value; // 这里的 partsInfo 就是 ChaFileAccessory.PartsInfo 对象
-                                MiunaKKAPI.Logger.LogWarning($"正在处理 Slot: {slotIndex} info : {partsInfo.type}");
-                                maxIndex = Mathf.Max(maxIndex, slotIndex);
-                            }
-
-                            MiunaKKAPI.Logger.LogWarning($"PartsInfo 字典中有 {dict.Count} 个元素");
-                        }
-                    }
-                }
+                ScanTool.ScanLight();
             }
-            GUI.enabled = true; 
+            GUI.enabled = true;
+            if (GUILayout.Button("LookForCamera"))
+            {
+                ScanTool.ScanCamera();
+            }
+            GUI.enabled = true;
+            _scanStudioInfo = GUILayout.Toggle(_scanStudioInfo, "ScanStudioInfo",GUILayout.ExpandWidth(true));
+
+            // 绘制第二个复选框：详细模式
+            _scanSceneInfo = GUILayout.Toggle( _scanSceneInfo, "ScanSceneInfo",GUILayout.ExpandWidth(true));
+            _scanSceneInfoRecur = GUILayout.Toggle(_scanSceneInfoRecur, "ScanSceneInfoRecur",GUILayout.ExpandWidth(true));
+            _applyFix = GUILayout.Toggle(_applyFix, "ApplyFix",GUILayout.ExpandWidth(true));
+            if (GUILayout.Button("ScanStudioInfo"))
+            {
+                StudioScan2.DeepScan(_scanStudioInfo,_scanSceneInfo,_scanSceneInfoRecur);
+            }
+            GUILayout.EndVertical();
             GUI.DragWindow();  
         }
         
@@ -193,10 +217,5 @@ namespace KKS_API_DOC
             // 注意这里的加号！它是指向嵌套类的关键
             return assembly.GetType("CharacterAccessory+CharacterAccessoryController");
         }
-    }
-    
-    public struct UIButton {
-        public string Text;
-        public Action Action;
     }
 }

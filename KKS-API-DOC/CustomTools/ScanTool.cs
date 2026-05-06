@@ -1,15 +1,81 @@
 ﻿using System.Collections.Generic;
+using BepInEx.Logging;
 using KKS_API_DOC;
 using Studio;
 using UnityEngine;
 using UnityEngine.UI;
 
 
-public class ScanTool
+public static class ScanTool
 {
     // 使用唯一索引路径作为 Key
     private static Dictionary<string, bool> toggleSnapshot = new();
 
+    private static ManualLogSource Logger = MiunaKKAPI.Logger;
+    //Light
+    public static void ScanLight()
+    {
+        Logger.LogDebug("ScanLight");
+        Light [] lights = GameObject.FindObjectsOfType<Light>();
+        Logger.LogDebug($"Lights Count: {lights.Length}");
+        foreach (var light in lights)
+        {
+            Logger.LogDebug($"=== Light Info ===");
+            Logger.LogDebug($"Name: {light.name}");
+            Logger.LogDebug($"Type: {light.type}");
+            Logger.LogDebug($"Color: {light.color}");
+            Logger.LogDebug($"Intensity: {light.intensity}");
+            Logger.LogDebug($"Shadows: {light.shadows}");
+            Logger.LogDebug($"Shadow Bias: {light.shadowBias}");
+            Logger.LogDebug($"Culling Mask: {light.cullingMask}");
+            Logger.LogDebug($"Light Enabled: {light.enabled}");
+            Logger.LogDebug($"GameObject Active: {light.gameObject.activeSelf}");
+            Logger.LogDebug($"Position: {light.transform.position}");
+            Logger.LogDebug($"Rotation: {light.transform.rotation.eulerAngles}");
+        }
+    }
+    
+    private static Dictionary<string, Vector3> cameraPositionSnapshot = new Dictionary<string, Vector3>();
+    private static Dictionary<string, Quaternion> cameraRotationSnapshot = new Dictionary<string, Quaternion>();
+
+    public static void ScanCamera()
+    {
+        Logger.LogDebug("ScanCamera");
+        Camera [] cameras = GameObject.FindObjectsOfType<Camera>();
+        Logger.LogDebug($"Cameras Count: {cameras.Length}");
+        foreach (var cam in cameras)
+        {
+            if (cameraPositionSnapshot.TryGetValue(cam.name, out Vector3 lastPos))
+            {
+                if (cam.transform.position != lastPos)
+                {
+                    Logger.LogWarning($"[Camera Position Changed] {cam.name}: {lastPos} -> {cam.transform.position}");
+                }
+                if (cam.transform.rotation != cameraRotationSnapshot[cam.name])
+                {
+                    Logger.LogWarning($"[Camera Rotation Changed] {cam.name}: " +
+                                      $"{cameraRotationSnapshot[cam.name].eulerAngles} -> {cam.transform.rotation.eulerAngles}");
+                }
+            }
+            else
+            {
+                Logger.LogDebug($"=== Camera Info ===");
+                Logger.LogWarning($"Name: {cam.name}");
+                Logger.LogDebug($"Field of View: {cam.fieldOfView}");
+                Logger.LogDebug($"Clipping Planes: Near={cam.nearClipPlane}, Far={cam.farClipPlane}");
+                Logger.LogDebug($"Clear Flags: {cam.clearFlags}");
+                Logger.LogDebug($"Background Color: {cam.backgroundColor}");
+                Logger.LogDebug($"Culling Mask: {cam.cullingMask}");
+                Logger.LogDebug($"Camera Enabled: {cam.enabled}");
+                Logger.LogDebug($"GameObject Active: {cam.gameObject.activeSelf}");
+                Logger.LogDebug($"Position: {cam.transform.position}");
+                Logger.LogDebug($"Rotation: {cam.transform.rotation.eulerAngles}");
+            }
+            cameraPositionSnapshot[cam.name] = cam.transform.position;
+            cameraRotationSnapshot[cam.name] = cam.transform.rotation;
+        }
+    }
+    //toggle
     public static void ScanAllToggles()
     {
         // 获取场景中所有的 Toggle 组件（包括隐藏的）

@@ -20,6 +20,8 @@ namespace KKS_API_DOC
     [BepInDependency(KoikatuAPI.GUID, KoikatuAPI.VersionConst)]
     public class MiunaKKAPI: BaseUnityPlugin
     {
+        
+        
         public const string PluginName = "MiunaKKHelper";
         public const string GUID = "org.miuna.plugins.KKHelper";
         public const string Version = "1.0.0";

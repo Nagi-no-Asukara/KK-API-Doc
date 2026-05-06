@@ -16,6 +16,7 @@ public class MiunaSceneController : SceneCustomFunctionController
         this.LogWarn($"SceneOperation: {operation}");
     }
 
+    
     protected override void OnSceneSave()
     {
         this.LogWarn($"On SceneSave");
